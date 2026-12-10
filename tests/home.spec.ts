@@ -304,7 +304,8 @@ test('queer heart is rainbow text only on version 2', async ({ page }) => {
 	expect(plain.clip).toBe('border-box');
 	expect(plain.animation).toBe('none');
 
-	const before = await copy.boundingBox();
+	const openingLine = copy.locator('p').first();
+	const before = await openingLine.boundingBox();
 	await page.getByRole('radio', { name: 'Version 2' }).click();
 	await expect(copy.locator('p').first()).toHaveText(opening);
 
@@ -340,7 +341,7 @@ test('queer heart is rainbow text only on version 2', async ({ page }) => {
 		.poll(() => heart.evaluate((element) => getComputedStyle(element).backgroundPosition))
 		.not.toBe(rainbow.position);
 
-	const after = await copy.boundingBox();
+	const after = await openingLine.boundingBox();
 	expect(Math.abs((after?.height ?? 0) - (before?.height ?? 0))).toBeLessThan(1);
 	expect(Math.abs((after?.width ?? 0) - (before?.width ?? 0))).toBeLessThan(1);
 
@@ -370,6 +371,96 @@ test('queer heart rainbow is static when motion is reduced', async ({ page }) =>
 	const position = await heart.evaluate((element) => getComputedStyle(element).backgroundPosition);
 	await page.waitForTimeout(400);
 	await expect(heart).toHaveCSS('background-position', position);
+});
+
+test('portrait window appears only on version 2', async ({ page }, testInfo) => {
+	await page.goto('/#about');
+	const portrait = page.locator('.about__window');
+	const opening = page.locator('.about__copy > p');
+	const following = page.locator('.about__body p').first();
+	await expect(portrait).toBeHidden();
+	await expect(opening).toHaveText('I make dance pop with a queer heart and a hook in every corner.');
+
+	const v1Opening = await opening.boundingBox();
+	const v1Following = await following.boundingBox();
+
+	await page.getByRole('radio', { name: 'Version 2' }).click();
+	await expect(portrait).toBeVisible();
+	await expect(portrait.locator('figcaption')).toHaveText('jackward.jpg');
+	const image = portrait.locator('img');
+	await expect(image).toHaveAttribute('src', '/about/jackward.jpg');
+	await expect(image).toHaveAttribute('alt', 'Portrait of Jack Ward');
+	await expect(portrait.locator('a')).toHaveCount(0);
+
+	const style = await portrait.evaluate((element) => {
+		const frame = getComputedStyle(element);
+		const bar = getComputedStyle(element.querySelector('figcaption')!);
+		const photo = getComputedStyle(element.querySelector('img')!);
+		return {
+			float: frame.cssFloat,
+			radius: frame.borderRadius,
+			shadow: frame.boxShadow,
+			borderWidth: frame.borderTopWidth,
+			borderColor: frame.borderTopColor,
+			barColor: bar.color,
+			barBackground: bar.backgroundColor,
+			barFamily: bar.fontFamily,
+			bodyFamily: getComputedStyle(document.body).fontFamily,
+			filter: photo.filter,
+			animation: frame.animationName,
+		};
+	});
+	expect(style.radius).toBe('0px');
+	expect(style.shadow).toBe('none');
+	expect(style.borderWidth).toBe('1px');
+	expect(style.borderColor).toBe('rgb(255, 255, 255)');
+	expect(style.barColor).toBe('rgb(0, 0, 170)');
+	expect(style.barBackground).toBe('rgb(255, 255, 255)');
+	expect(style.barFamily).toBe(style.bodyFamily);
+	expect(style.filter).toBe('none');
+	expect(style.animation).toBe('none');
+
+	const layout = await page.evaluate(() => {
+		const box = (element: Element) => {
+			const rect = element.getBoundingClientRect();
+			return { top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left, width: rect.width };
+		};
+		const photo = document.querySelector<HTMLImageElement>('.about__window img')!;
+		return {
+			opening: box(document.querySelector('.about__copy > p')!),
+			window: box(document.querySelector('.about__window')!),
+			following: box(document.querySelector('.about__body p')!),
+			inner: box(document.querySelector('#about .section__inner')!),
+			photoRatio: photo.getBoundingClientRect().width / photo.getBoundingClientRect().height,
+		};
+	});
+	expect(layout.window.top).toBeGreaterThanOrEqual(layout.opening.bottom - 1);
+	expect(Math.abs(layout.opening.left - layout.inner.left)).toBeLessThan(2);
+	expect(Math.abs(layout.opening.right - layout.inner.right)).toBeLessThan(2);
+	expect(Math.abs(layout.photoRatio - 768 / 1024)).toBeLessThan(0.02);
+
+	if (testInfo.project.name === 'phone') {
+		expect(style.float).toBe('none');
+		expect(layout.following.top).toBeGreaterThanOrEqual(layout.window.bottom - 1);
+		const innerCenter = layout.inner.left + layout.inner.width / 2;
+		const windowCenter = layout.window.left + layout.window.width / 2;
+		expect(Math.abs(innerCenter - windowCenter)).toBeLessThan(2);
+	} else {
+		expect(style.float).toBe('right');
+		expect(layout.window.width / layout.inner.width).toBeGreaterThan(0.28);
+		expect(layout.window.width / layout.inner.width).toBeLessThan(0.33);
+		expect(Math.abs(layout.window.right - layout.inner.right)).toBeLessThan(2);
+		expect(layout.following.top).toBeLessThan(layout.window.bottom);
+		expect(layout.window.left).toBeGreaterThan(layout.inner.left + layout.inner.width / 2);
+	}
+
+	await page.getByRole('radio', { name: 'Version 1' }).click();
+	await expect(portrait).toBeHidden();
+	const restoredOpening = await opening.boundingBox();
+	const restoredFollowing = await following.boundingBox();
+	expect(Math.abs((restoredOpening?.top ?? 0) - (v1Opening?.top ?? 0))).toBeLessThan(1);
+	expect(Math.abs((restoredOpening?.height ?? 0) - (v1Opening?.height ?? 0))).toBeLessThan(1);
+	expect(Math.abs((restoredFollowing?.top ?? 0) - (v1Following?.top ?? 0))).toBeLessThan(1);
 });
 
 test('release card is one named link', async ({ page }) => {
