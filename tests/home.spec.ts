@@ -146,6 +146,47 @@ test('music tabs swap the visible collection', async ({ page }) => {
 	await expect(page.getByRole('link', { name: 'Low Tide' })).toBeHidden();
 });
 
+test('design version switches in place', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-design-version', 'v1');
+	await expect(page.getByRole('radio', { name: 'Version 1' })).toHaveAttribute(
+		'aria-checked',
+		'true',
+	);
+
+	await page.getByRole('tab', { name: 'Collabs' }).click();
+	await page.locator('.site-header').getByRole('link', { name: 'About' }).click();
+	await expect(page.locator('.site-header').getByRole('link', { name: 'About' })).toHaveAttribute(
+		'aria-current',
+		'true',
+	);
+
+	const before = await page.evaluate(() => window.scrollY);
+	await page.getByRole('radio', { name: 'Version 2' }).click();
+
+	await expect(page.locator('html')).toHaveAttribute('data-design-version', 'v2');
+	await expect(page.getByRole('radio', { name: 'Version 2' })).toHaveAttribute(
+		'aria-checked',
+		'true',
+	);
+	await expect(page.getByRole('radio', { name: 'Version 1' })).toHaveAttribute(
+		'aria-checked',
+		'false',
+	);
+	await expect(page).toHaveURL(/#about$/);
+	await expect(page.getByRole('tab', { name: 'Collabs' })).toHaveAttribute('aria-selected', 'true');
+	const after = await page.evaluate(() => window.scrollY);
+	expect(Math.abs(after - before)).toBeLessThan(2);
+	await expect
+		.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor))
+		.toBe('rgb(0, 0, 170)');
+
+	await page.getByRole('radio', { name: 'Version 1' }).click();
+	await expect(page.locator('html')).toHaveAttribute('data-design-version', 'v1');
+	await expect(page.getByRole('tab', { name: 'Collabs' })).toHaveAttribute('aria-selected', 'true');
+});
+
 test('release card is one named link', async ({ page }) => {
 	await page.goto('/');
 	const card = page.getByRole('link', { name: 'First Light' });

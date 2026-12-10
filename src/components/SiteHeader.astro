@@ -1,13 +1,47 @@
 ---
+import { defaultDesignVersion, designVersions } from '../data/versions';
 import NavLinks from './NavLinks.astro';
 ---
 
 <header class="site-header" data-site-header>
 	<div class="site-header__bar">
-		<a class="site-header__title" href="#top" data-home-link>JACK WARD</a>
+		<div class="site-header__brand">
+			<a class="site-header__title" href="#top" data-home-link>JACK WARD</a>
+			<div
+				class="design-version"
+				role="radiogroup"
+				aria-label="Design version"
+				data-design-version-switch
+			>
+				{
+					designVersions.map((version) => {
+						const selected = version.id === defaultDesignVersion;
+						return (
+							<button
+								class="design-version__option"
+								type="button"
+								role="radio"
+								data-design-version-option={version.id}
+								aria-label={version.name}
+								aria-checked={selected ? 'true' : 'false'}
+								tabindex={selected ? 0 : -1}
+							>
+								{version.label}
+							</button>
+						);
+					})
+				}
+			</div>
+		</div>
 		<NavLinks />
 	</div>
 </header>
+
+<script>
+	import { initDesignVersion } from '../scripts/design-version';
+
+	initDesignVersion();
+</script>
 
 <style>
 	.site-header {
@@ -28,6 +62,14 @@ import NavLinks from './NavLinks.astro';
 		padding: 0 var(--space);
 	}
 
+	.site-header__brand {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		gap: 0.5rem;
+		min-width: 0;
+	}
+
 	.site-header__title {
 		color: inherit;
 		font-size: 1.25rem;
@@ -38,5 +80,36 @@ import NavLinks from './NavLinks.astro';
 		min-height: 44px;
 		display: inline-flex;
 		align-items: center;
+	}
+
+	.design-version {
+		display: flex;
+		align-items: center;
+		gap: 0.125rem;
+	}
+
+	.design-version__option {
+		appearance: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0;
+		border: 1px solid var(--color-text);
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-size: 0.75rem;
+		font-weight: 400;
+		line-height: 1;
+		min-height: 22px;
+		min-width: 22px;
+		padding: 0;
+		cursor: pointer;
+	}
+
+	.design-version__option[aria-checked='true'] {
+		background: var(--color-text);
+		color: var(--color-bg);
+		font-weight: 700;
 	}
 </style>

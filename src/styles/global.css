@@ -10,6 +10,11 @@
 	color-scheme: dark;
 }
 
+/*
+	Experimental design changes belong under html[data-design-version='v2'].
+	Unscoped rules stay the baseline and apply to every version.
+*/
+
 *,
 *::before,
 *::after {
