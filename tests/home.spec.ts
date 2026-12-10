@@ -232,6 +232,48 @@ test('release type labels appear only on version 2', async ({ page }) => {
 	await expect(originals.first()).toBeHidden();
 });
 
+test('typewriter runs only on version 2', async ({ page }) => {
+	await page.goto('/');
+	const typewriter = page.locator('[data-typewriter]');
+	const text = page.locator('[data-typewriter-text]');
+	await expect(typewriter).toBeHidden();
+
+	await page.getByRole('radio', { name: 'Version 2' }).click();
+	await expect(typewriter).toBeVisible();
+	const stageHeight = await page
+		.locator('.typewriter__stage')
+		.evaluate((element) => element.getBoundingClientRect().height);
+	await expect
+		.poll(async () => text.textContent())
+		.toMatch(/^queer/);
+	const grown = (await text.textContent()) ?? '';
+	expect(grown.length).toBeGreaterThanOrEqual(5);
+	const stageHeightAfter = await page
+		.locator('.typewriter__stage')
+		.evaluate((element) => element.getBoundingClientRect().height);
+	expect(stageHeightAfter).toBe(stageHeight);
+	await expect(page.getByRole('button', { name: /pause|play/i })).toHaveCount(0);
+
+	await page.getByRole('radio', { name: 'Version 1' }).click();
+	await expect(typewriter).toBeHidden();
+	await page.getByRole('radio', { name: 'Version 2' }).click();
+	await expect
+		.poll(async () => {
+			const value = (await text.textContent()) ?? '';
+			return value.length < 6 && 'queer dance pop...'.startsWith(value);
+		})
+		.toBe(true);
+});
+
+test('typewriter is static when motion is reduced', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	await page.getByRole('radio', { name: 'Version 2' }).click();
+	await expect(page.locator('[data-typewriter-text]')).toHaveText('queer dance pop...');
+	await expect(page.locator('[data-typewriter-caret]')).toBeHidden();
+	await expect(page.getByRole('button', { name: /pause|play/i })).toHaveCount(0);
+});
+
 test('release card is one named link', async ({ page }) => {
 	await page.goto('/');
 	const card = page.getByRole('link', { name: 'First Light' });
