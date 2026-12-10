@@ -2,33 +2,19 @@
 import NavLinks from './NavLinks.astro';
 ---
 
-<header class="site-header" data-site-header inert>
+<header class="site-header" data-site-header>
 	<div class="site-header__bar">
-		<a class="site-header__title" href="#top" data-home-link>Jack Ward</a>
-		<NavLinks variant="compact" />
+		<a class="site-header__title" href="#top" data-home-link>JACK WARD</a>
+		<NavLinks />
 	</div>
 </header>
 
 <style>
 	.site-header {
-		position: fixed;
-		inset: 0 0 auto 0;
+		position: sticky;
+		top: 0;
 		z-index: 10;
 		background: var(--color-bg);
-		border-bottom: 1px solid var(--color-rule);
-		visibility: hidden;
-		transform: translateY(-100%);
-		transition:
-			transform 180ms ease,
-			visibility 0s linear 180ms;
-	}
-
-	:global(html[data-compact='true']) .site-header {
-		visibility: visible;
-		transform: translateY(0);
-		transition:
-			transform 180ms ease,
-			visibility 0s linear 0s;
 	}
 
 	.site-header__bar {
@@ -36,26 +22,21 @@ import NavLinks from './NavLinks.astro';
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: 0.25rem var(--space);
+		gap: 0 var(--space);
 		width: min(100%, var(--measure));
 		margin-inline: auto;
-		padding: 0.15rem var(--space);
+		padding: 0 var(--space);
 	}
 
 	.site-header__title {
 		color: inherit;
 		font-size: 1rem;
-		font-weight: 400;
+		font-weight: 700;
 		letter-spacing: 0;
-		min-width: 0;
+		white-space: nowrap;
+		text-decoration: none;
 		min-height: 44px;
 		display: inline-flex;
 		align-items: center;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.site-header {
-			transition: none;
-		}
 	}
 </style>

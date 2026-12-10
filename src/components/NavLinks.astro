@@ -1,14 +1,8 @@
 ---
 import { navItems } from '../data/navigation';
-
-interface Props {
-	variant: 'expanded' | 'compact';
-}
-
-const { variant } = Astro.props;
 ---
 
-<nav class:list={['nav-links', `nav-links--${variant}`]} aria-label="Primary">
+<nav class="nav-links" aria-label="Primary">
 	<ul>
 		{
 			navItems.map((item) => (
@@ -23,7 +17,17 @@ const { variant } = Astro.props;
 </nav>
 
 <style>
+	.nav-links {
+		min-width: 0;
+		max-width: 100%;
+		margin-left: auto;
+	}
+
 	.nav-links ul {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 0 1rem;
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -36,50 +40,11 @@ const { variant } = Astro.props;
 		min-width: 44px;
 		padding: 0.35rem 0;
 		color: inherit;
-		font-weight: 400;
-	}
-
-	.nav-links--expanded ul {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0 var(--space);
-		width: min(100%, 20rem);
-		justify-items: start;
-	}
-
-	.nav-links--expanded a {
-		font-size: 1.125rem;
-	}
-
-	.nav-links--compact {
-		min-width: 0;
-		max-width: 100%;
-	}
-
-	.nav-links--compact ul {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		gap: 0 1rem;
-	}
-
-	.nav-links--compact a {
 		font-size: 1rem;
+		font-weight: 400;
 	}
 
 	.nav-links a[aria-current='true'] {
 		font-weight: 700;
-	}
-
-	@media (min-width: 48rem) {
-		.nav-links--expanded ul {
-			grid-template-columns: repeat(3, max-content);
-			width: auto;
-			gap: 0 1.5rem;
-		}
-	}
-
-	:global(html[data-compact='true']) .nav-links--expanded {
-		visibility: hidden;
 	}
 </style>

@@ -10,13 +10,12 @@ test('page does not scroll sideways', async ({ page }) => {
 	expect(overflows).toBe(false);
 });
 
-test('music link opens the section under the compact header', async ({ page }) => {
+test('music link opens the section under the header', async ({ page }) => {
 	await page.goto('/');
-	await page.locator('.nav-links--expanded').getByRole('link', { name: 'Music' }).click();
+	await page.locator('.site-header').getByRole('link', { name: 'Music' }).click();
 
 	await expect(page).toHaveURL(/#music$/);
 	await expect(page.locator('.site-header')).toBeVisible();
-	await expect(page.locator('.nav-links--expanded')).toBeHidden();
 	await expect(page.locator('.site-header').getByRole('link', { name: 'Music' })).toHaveAttribute(
 		'aria-current',
 		'true',
@@ -32,17 +31,17 @@ test('music link opens the section under the compact header', async ({ page }) =
 		.toBeGreaterThanOrEqual(-1);
 });
 
-test('title returns to the landing area', async ({ page }) => {
+test('wordmark returns to the landing heading', async ({ page }) => {
 	await page.goto('/#contact');
 	await expect(page.locator('.site-header')).toBeVisible();
 
 	await page.locator('[data-home-link]').click();
 
 	await expect(page).toHaveURL(/#top$/);
-	await expect(page.locator('.site-header')).toBeHidden();
+	await expect(page.locator('.site-header')).toBeVisible();
 	await expect
 		.poll(async () => {
-			const title = await page.getByRole('heading', { level: 1, name: 'Jack Ward' }).boundingBox();
+			const title = await page.getByRole('heading', { level: 1, name: 'JACK WARD' }).boundingBox();
 			if (!title) return false;
 			return title.y >= 0 && title.y < 240;
 		})
@@ -82,21 +81,8 @@ test('direct section URL and browser back', async ({ page }) => {
 	expect(heading!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height - 1);
 
 	await page.goBack();
-	await expect(page.locator('.site-header')).toBeHidden();
-	await expect(page.getByRole('heading', { level: 1, name: 'Jack Ward' })).toBeVisible();
-});
-
-test('youtube player loads only after the poster is activated', async ({ page }) => {
-	await page.goto('/');
-	await expect(page.locator('iframe')).toHaveCount(0);
-
-	await page.getByRole('link', { name: 'Play featured Jack Ward video' }).click();
-
-	await expect(page).toHaveURL(/127\.0\.0\.1:4321/);
-	const frame = page.locator('iframe');
-	await expect(frame).toHaveCount(1);
-	await expect(frame).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/placeholder\?autoplay=1/);
-	await expect(frame).toHaveAttribute('title', 'Jack Ward featured video');
+	await expect(page.locator('.site-header')).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: 'JACK WARD' })).toBeVisible();
 });
 
 test('reduced motion uses instant scrolling', async ({ page }) => {
@@ -120,14 +106,10 @@ test('core links work without javascript', async ({ browser }) => {
 	const page = await context.newPage();
 
 	await page.goto('/');
-	await expect(page.locator('.site-header')).toBeHidden();
-	await page.locator('.nav-links--expanded').getByRole('link', { name: 'About' }).click();
+	await expect(page.locator('.site-header')).toBeVisible();
+	await page.locator('.site-header').getByRole('link', { name: 'About' }).click();
 	await expect(page).toHaveURL(/#about$/);
 	await expect(page.getByRole('heading', { level: 2, name: 'About' })).toBeVisible();
-	await expect(page.getByRole('link', { name: 'Play featured Jack Ward video' })).toHaveAttribute(
-		'href',
-		/youtube\.com\/watch\?v=placeholder/,
-	);
 	await expect(page.getByRole('link', { name: 'Jack Ward on Bandcamp' })).toHaveAttribute(
 		'href',
 		'https://jackward.bandcamp.com',

@@ -1,10 +1,4 @@
-/** Placeholder video and profile URLs until the real destinations are supplied. */
-export const featuredVideo = {
-	youtubeId: 'placeholder',
-	title: 'Jack Ward featured video',
-	poster: '/video/featured-poster.svg',
-} as const;
-
+/** Placeholder profile URLs until the real destinations are supplied. */
 export const profiles = [
 	{
 		id: 'bandcamp',
@@ -17,11 +11,3 @@ export const profiles = [
 		href: 'https://soundcloud.com/jackward',
 	},
 ] as const;
-
-export function youtubeWatchUrl(id: string): string {
-	return `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
-}
-
-export function youtubeEmbedUrl(id: string): string {
-	return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1`;
-}

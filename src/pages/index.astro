@@ -6,8 +6,6 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { navItems } from '../data/navigation';
 import '../styles/global.css';
 
-const sectionIds = navItems.map((item) => item.id);
-const boot = `<script>(function(){var ids=${JSON.stringify(sectionIds)};var hash=location.hash.slice(1);if(ids.indexOf(hash)!==-1)document.documentElement.dataset.compact="true";})();</script>`;
 const placeholderSections = navItems.filter((item) => item.id !== 'music');
 ---
 
@@ -20,13 +18,12 @@ const placeholderSections = navItems.filter((item) => item.id !== 'music');
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Jack Ward</title>
-		<Fragment set:html={boot} />
 	</head>
 	<body>
 		<a class="skip-link" href="#main">Skip to content</a>
 		<SiteHeader />
-		<Hero />
 		<main id="main">
+			<Hero />
 			<MusicSection />
 			{
 				placeholderSections.map((item) => (
