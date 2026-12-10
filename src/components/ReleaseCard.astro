@@ -9,7 +9,10 @@ const { release } = Astro.props;
 ---
 
 <a class="release-card" href={release.href}>
-	<img src={release.image} alt="" width="600" height="600" />
+	<span class="release-card__art">
+		<img src={release.image} alt="" width="600" height="600" />
+		<span class="release-card__type">{release.releaseType}</span>
+	</span>
 	<span class="release-card__title">{release.title}</span>
 </a>
 
@@ -23,11 +26,36 @@ const { release } = Astro.props;
 		text-decoration: none;
 	}
 
+	.release-card__art {
+		position: relative;
+		display: block;
+	}
+
 	.release-card img {
 		width: 100%;
 		height: auto;
 		aspect-ratio: 1 / 1;
 		object-fit: cover;
+	}
+
+	.release-card__type {
+		display: none;
+		position: absolute;
+		top: 0;
+		right: 0;
+		margin: 0;
+		background: var(--color-bg);
+		color: var(--color-text);
+		font-size: 0.75rem;
+		font-weight: 400;
+		line-height: 1;
+		text-transform: uppercase;
+		text-decoration: none;
+		padding: 0.15rem 0.3rem;
+	}
+
+	:global(html[data-design-version='v2']) .release-card__type {
+		display: block;
 	}
 
 	.release-card__title {

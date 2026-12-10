@@ -187,6 +187,51 @@ test('design version switches in place', async ({ page }) => {
 	await expect(page.getByRole('tab', { name: 'Collabs' })).toHaveAttribute('aria-selected', 'true');
 });
 
+test('release type labels appear only on version 2', async ({ page }) => {
+	await page.goto('/');
+	const originals = page.locator('#music-panel-originals .release-card__type');
+	const image = page.locator('#music-panel-originals img').first();
+	await expect(originals).toHaveCount(6);
+	await expect(originals.first()).toBeHidden();
+	const before = await image.boundingBox();
+
+	await page.getByRole('radio', { name: 'Version 2' }).click();
+	await expect(originals).toHaveText(['ALBUM', 'EP', 'TRACK', 'ALBUM', 'EP', 'TRACK']);
+	await expect(originals.first()).toBeVisible();
+
+	const placement = await originals.first().evaluate((label) => {
+		const img = label.parentElement?.querySelector('img');
+		if (!img) return null;
+		const imgBox = img.getBoundingClientRect();
+		const labelBox = label.getBoundingClientRect();
+		const style = getComputedStyle(label);
+		return {
+			top: Math.abs(labelBox.top - imgBox.top),
+			right: Math.abs(labelBox.right - imgBox.right),
+			background: style.backgroundColor,
+			color: style.color,
+			radius: style.borderRadius,
+			textTransform: style.textTransform,
+		};
+	});
+	expect(placement?.top).toBeLessThan(1);
+	expect(placement?.right).toBeLessThan(1);
+	expect(placement?.background).toBe('rgb(0, 0, 170)');
+	expect(placement?.color).toBe('rgb(255, 255, 255)');
+	expect(placement?.radius).toBe('0px');
+	expect(placement?.textTransform).toBe('uppercase');
+
+	const after = await image.boundingBox();
+	expect(Math.round(after?.width ?? 0)).toBe(Math.round(before?.width ?? 0));
+	expect(Math.round(after?.height ?? 0)).toBe(Math.round(before?.height ?? 0));
+
+	await page.getByRole('tab', { name: 'Collabs' }).click();
+	await expect(page.locator('#music-panel-collabs .release-card__type').first()).toBeVisible();
+
+	await page.getByRole('radio', { name: 'Version 1' }).click();
+	await expect(originals.first()).toBeHidden();
+});
+
 test('release card is one named link', async ({ page }) => {
 	await page.goto('/');
 	const card = page.getByRole('link', { name: 'First Light' });
