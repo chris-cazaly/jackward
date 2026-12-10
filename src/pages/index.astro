@@ -1,4 +1,5 @@
 ---
+import AboutSection from '../components/AboutSection.astro';
 import Hero from '../components/Hero.astro';
 import MusicSection from '../components/MusicSection.astro';
 import PlaceholderSection from '../components/PlaceholderSection.astro';
@@ -6,7 +7,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { navItems } from '../data/navigation';
 import '../styles/global.css';
 
-const placeholderSections = navItems.filter((item) => item.id !== 'music');
+const placeholderSections = navItems.filter((item) => item.id !== 'music' && item.id !== 'about');
 ---
 
 <!doctype html>
@@ -25,6 +26,7 @@ const placeholderSections = navItems.filter((item) => item.id !== 'music');
 		<main id="main">
 			<Hero />
 			<MusicSection />
+			<AboutSection />
 			{
 				placeholderSections.map((item) => (
 					<PlaceholderSection id={item.id} title={item.label} />
