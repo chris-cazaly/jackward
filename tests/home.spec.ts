@@ -274,6 +274,104 @@ test('typewriter is static when motion is reduced', async ({ page }) => {
 	await expect(page.getByRole('button', { name: /pause|play/i })).toHaveCount(0);
 });
 
+test('queer heart is rainbow text only on version 2', async ({ page }) => {
+	await page.goto('/#about');
+	const heart = page.locator('.about__heart');
+	const copy = page.locator('.about__copy');
+	const opening = 'I make dance pop with a queer heart and a hook in every corner.';
+	await expect(heart).toHaveText('queer heart');
+	await expect(copy.locator('p').first()).toHaveText(opening);
+
+	const plain = await heart.evaluate((element) => {
+		const style = getComputedStyle(element);
+		const parent = getComputedStyle(element.parentElement!);
+		return {
+			color: style.color,
+			weight: style.fontWeight,
+			size: style.fontSize,
+			family: style.fontFamily,
+			clip: style.backgroundClip,
+			animation: style.animationName,
+			parentSize: parent.fontSize,
+			parentFamily: parent.fontFamily,
+			parentWeight: parent.fontWeight,
+		};
+	});
+	expect(plain.color).toBe('rgb(255, 255, 255)');
+	expect(plain.weight).toBe(plain.parentWeight);
+	expect(plain.size).toBe(plain.parentSize);
+	expect(plain.family).toBe(plain.parentFamily);
+	expect(plain.clip).toBe('border-box');
+	expect(plain.animation).toBe('none');
+
+	const before = await copy.boundingBox();
+	await page.getByRole('radio', { name: 'Version 2' }).click();
+	await expect(copy.locator('p').first()).toHaveText(opening);
+
+	const rainbow = await heart.evaluate((element) => {
+		const style = getComputedStyle(element);
+		const parent = getComputedStyle(element.parentElement!);
+		return {
+			fill: style.webkitTextFillColor,
+			weight: style.fontWeight,
+			size: style.fontSize,
+			family: style.fontFamily,
+			clip: style.backgroundClip,
+			image: style.backgroundImage,
+			duration: style.animationDuration,
+			easing: style.animationTimingFunction,
+			name: style.animationName,
+			position: style.backgroundPosition,
+			parentSize: parent.fontSize,
+			parentFamily: parent.fontFamily,
+		};
+	});
+	expect(rainbow.fill).toBe('rgba(0, 0, 0, 0)');
+	expect(rainbow.weight).toBe('700');
+	expect(rainbow.size).toBe(rainbow.parentSize);
+	expect(rainbow.family).toBe(rainbow.parentFamily);
+	expect(rainbow.clip).toBe('text');
+	expect(rainbow.image).toContain('linear-gradient');
+	expect(rainbow.duration).toBe('5s');
+	expect(rainbow.easing).toBe('linear');
+	expect(rainbow.name).not.toBe('none');
+
+	await expect
+		.poll(() => heart.evaluate((element) => getComputedStyle(element).backgroundPosition))
+		.not.toBe(rainbow.position);
+
+	const after = await copy.boundingBox();
+	expect(Math.abs((after?.height ?? 0) - (before?.height ?? 0))).toBeLessThan(1);
+	expect(Math.abs((after?.width ?? 0) - (before?.width ?? 0))).toBeLessThan(1);
+
+	await page.getByRole('radio', { name: 'Version 1' }).click();
+	await expect(heart).toHaveCSS('color', 'rgb(255, 255, 255)');
+	await expect(heart).toHaveCSS('animation-name', 'none');
+});
+
+test('queer heart rainbow is static when motion is reduced', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/#about');
+	await page.getByRole('radio', { name: 'Version 2' }).click();
+	const heart = page.locator('.about__heart');
+	const style = await heart.evaluate((element) => {
+		const computed = getComputedStyle(element);
+		return {
+			name: computed.animationName,
+			image: computed.backgroundImage,
+			fill: computed.webkitTextFillColor,
+			weight: computed.fontWeight,
+		};
+	});
+	expect(style.name).toBe('none');
+	expect(style.image).toContain('linear-gradient');
+	expect(style.fill).toBe('rgba(0, 0, 0, 0)');
+	expect(style.weight).toBe('700');
+	const position = await heart.evaluate((element) => getComputedStyle(element).backgroundPosition);
+	await page.waitForTimeout(400);
+	await expect(heart).toHaveCSS('background-position', position);
+});
+
 test('release card is one named link', async ({ page }) => {
 	await page.goto('/');
 	const card = page.getByRole('link', { name: 'First Light' });

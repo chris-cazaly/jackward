@@ -6,7 +6,10 @@ const headingId = 'about-heading';
 	<div class="section__inner">
 		<h2 id={headingId}>About</h2>
 		<div class="about__copy">
-			<p>I make dance pop with a queer heart and a hook in every corner.</p>
+			<p>
+				I make dance pop with a <span class="about__heart">queer heart</span> and a hook in every
+				corner.
+			</p>
 			<p>
 				I started out on drums in Limerick, obsessed with Top 40 melodies. My first track, 'Yoghurt',
 				landed on DIRTYBIRD's 10th anniversary compilation. I followed it with 'Witches Next Door', a
@@ -32,5 +35,49 @@ const headingId = 'about-heading';
 		display: flex;
 		flex-direction: column;
 		gap: var(--space);
+	}
+
+	/*
+		Two identical rainbows in one image. Sliding by half the image
+		lands on the same colours, so the five-second loop has no seam.
+	*/
+	:global(html[data-design-version='v2']) .about__heart {
+		font-weight: 700;
+		background-image: linear-gradient(
+			90deg,
+			#ff7eb3 0%,
+			#ffb347 8.333%,
+			#fff275 16.667%,
+			#b6ff6a 25%,
+			#6ef6ff 33.333%,
+			#d9a6ff 41.667%,
+			#ff7eb3 50%,
+			#ffb347 58.333%,
+			#fff275 66.667%,
+			#b6ff6a 75%,
+			#6ef6ff 83.333%,
+			#d9a6ff 91.667%,
+			#ff7eb3 100%
+		);
+		background-size: 200% 100%;
+		background-position: 0% center;
+		background-repeat: repeat-x;
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+		color: transparent;
+		animation: about-heart-rainbow 5s linear infinite;
+	}
+
+	@keyframes about-heart-rainbow {
+		to {
+			background-position: 100% center;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html[data-design-version='v2']) .about__heart {
+			animation: none;
+		}
 	}
 </style>
