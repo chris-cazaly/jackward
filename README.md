@@ -2,6 +2,8 @@
 
 Portfolio website for musician Jack Ward.
 
+The hosted site is at https://chris-cazaly.github.io/jackward/
+
 ## Links held back
 
 The Bandcamp profile link is not shown on the site for now. Restore it under the Music heading when it is needed again.
