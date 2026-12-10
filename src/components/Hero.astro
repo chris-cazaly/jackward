@@ -1,0 +1,50 @@
+---
+import FeaturedVideo from './FeaturedVideo.astro';
+import NavLinks from './NavLinks.astro';
+---
+
+<section class="hero" id="top" data-hero>
+	<div class="hero__inner">
+		<h1 class="hero__title">Jack Ward</h1>
+		<FeaturedVideo />
+		<NavLinks variant="expanded" />
+	</div>
+</section>
+
+<style>
+	.hero {
+		min-height: 100vh;
+		min-height: 100dvh;
+		display: grid;
+		align-content: center;
+		padding: var(--space-lg) var(--space-md);
+	}
+
+	@supports (align-content: safe center) {
+		.hero {
+			align-content: safe center;
+		}
+	}
+
+	.hero__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-lg);
+		width: min(100%, var(--content-width));
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	.hero__title {
+		margin: 0;
+		font-size: var(--title-size);
+		font-weight: 650;
+		letter-spacing: -0.04em;
+		line-height: 0.95;
+	}
+
+	:global(html[data-compact='true']) .hero__title {
+		visibility: hidden;
+	}
+</style>

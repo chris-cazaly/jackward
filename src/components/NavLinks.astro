@@ -1,0 +1,87 @@
+---
+import { navItems } from '../data/navigation';
+
+interface Props {
+	variant: 'expanded' | 'compact';
+}
+
+const { variant } = Astro.props;
+---
+
+<nav class:list={['nav-links', `nav-links--${variant}`]} aria-label="Primary">
+	<ul>
+		{
+			navItems.map((item) => (
+				<li>
+					<a href={`#${item.id}`} data-nav-id={item.id}>
+						{item.label}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>
+
+<style>
+	.nav-links ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.nav-links a {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		min-width: 44px;
+		padding: 0.35rem 0.5rem;
+		color: inherit;
+		text-decoration: none;
+		font-weight: 650;
+	}
+
+	.nav-links--expanded ul {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-sm) var(--space-md);
+		width: min(100%, 34rem);
+	}
+
+	.nav-links--expanded a {
+		font-size: var(--nav-size);
+	}
+
+	.nav-links--compact {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.nav-links--compact ul {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 0.15rem 0.75rem;
+	}
+
+	.nav-links--compact a {
+		font-size: var(--compact-nav-size);
+	}
+
+	.nav-links a[aria-current='true'] {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.28em;
+	}
+
+	@media (min-width: 48rem) {
+		.nav-links--expanded ul {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			width: min(100%, 46rem);
+		}
+	}
+
+	:global(html[data-compact='true']) .nav-links--expanded {
+		visibility: hidden;
+	}
+</style>

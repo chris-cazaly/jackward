@@ -1,0 +1,57 @@
+---
+import { profiles } from '../data/site';
+---
+
+<ul class="platform-links">
+	{
+		profiles.map((profile) => (
+			<li>
+				<a href={profile.href}>
+					{
+						profile.id === 'bandcamp' ? (
+							<svg viewBox="0 0 32 32" aria-hidden="true">
+								<circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2" />
+								<circle cx="16" cy="16" r="4.5" fill="currentColor" />
+							</svg>
+						) : (
+							<svg viewBox="0 0 32 32" aria-hidden="true">
+								<path
+									fill="currentColor"
+									d="M23.6 14.4a4.2 4.2 0 0 0-7.9-1.5 5.7 5.7 0 0 0-6.9 5.4A3.5 3.5 0 0 0 12 24h9.8a4 4 0 0 0 1.8-9.6Z"
+								/>
+							</svg>
+						)
+					}
+					<span class="visually-hidden">Jack Ward on {profile.name}</span>
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.platform-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-sm);
+		list-style: none;
+		margin: 0 0 var(--space-lg);
+		padding: 0;
+	}
+
+	.platform-links a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 48px;
+		height: 48px;
+		color: inherit;
+		border: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+
+	.platform-links svg {
+		width: 28px;
+		height: 28px;
+	}
+</style>

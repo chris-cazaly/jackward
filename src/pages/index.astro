@@ -1,7 +1,17 @@
 ---
+import Hero from '../components/Hero.astro';
+import MusicSection from '../components/MusicSection.astro';
+import PlaceholderSection from '../components/PlaceholderSection.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { navItems } from '../data/navigation';
 import '../styles/global.css';
+
+const sectionIds = navItems.map((item) => item.id);
+const boot = `<script>(function(){var ids=${JSON.stringify(sectionIds)};var hash=location.hash.slice(1);if(ids.indexOf(hash)!==-1)document.documentElement.dataset.compact="true";})();</script>`;
+const placeholderSections = navItems.filter((item) => item.id !== 'music');
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
@@ -9,9 +19,25 @@ import '../styles/global.css';
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>Jack Ward</title>
+		<Fragment set:html={boot} />
 	</head>
 	<body>
-		<h1 class="text-4xl font-bold">Astro</h1>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<SiteHeader />
+		<Hero />
+		<main id="main">
+			<MusicSection />
+			{
+				placeholderSections.map((item) => (
+					<PlaceholderSection id={item.id} title={item.label} />
+				))
+			}
+		</main>
+		<script>
+			import { initNavigation } from '../scripts/navigation';
+
+			initNavigation();
+		</script>
 	</body>
 </html>

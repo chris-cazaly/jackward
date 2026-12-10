@@ -1,0 +1,45 @@
+---
+import type { Release } from '../data/releases';
+
+interface Props {
+	release: Release;
+}
+
+const { release } = Astro.props;
+---
+
+<a class="release-card" href={release.href}>
+	<img src={release.image} alt="" width="600" height="600" />
+	<span class="release-card__title">{release.title}</span>
+</a>
+
+<style>
+	.release-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
+		min-width: 0;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.release-card img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
+		background: var(--color-border);
+	}
+
+	.release-card__title {
+		font-size: 1rem;
+		font-weight: 650;
+		line-height: 1.3;
+	}
+
+	.release-card:hover .release-card__title,
+	.release-card:focus-visible .release-card__title {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+</style>
