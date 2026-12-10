@@ -16,32 +16,27 @@ import NavLinks from './NavLinks.astro';
 		min-height: 100vh;
 		min-height: 100dvh;
 		display: grid;
-		align-content: center;
-		padding: var(--space-lg) var(--space-md);
+		align-content: start;
+		padding: calc(var(--space) * 2) var(--space);
 	}
 
-	@supports (align-content: safe center) {
+	@supports (align-content: safe start) {
 		.hero {
-			align-content: safe center;
+			align-content: safe start;
 		}
 	}
 
 	.hero__inner {
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		gap: var(--space-lg);
-		width: min(100%, var(--content-width));
+		align-items: flex-start;
+		gap: calc(var(--space) * 1.5);
+		width: min(100%, var(--measure));
 		margin-inline: auto;
-		text-align: center;
 	}
 
 	.hero__title {
 		margin: 0;
-		font-size: var(--title-size);
-		font-weight: 650;
-		letter-spacing: -0.04em;
-		line-height: 0.95;
 	}
 
 	:global(html[data-compact='true']) .hero__title {

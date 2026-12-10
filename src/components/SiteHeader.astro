@@ -14,8 +14,8 @@ import NavLinks from './NavLinks.astro';
 		position: fixed;
 		inset: 0 0 auto 0;
 		z-index: 10;
-		background: var(--color-header-bg);
-		border-bottom: 1px solid var(--color-border);
+		background: var(--color-bg);
+		border-bottom: 1px solid var(--color-rule);
 		visibility: hidden;
 		transform: translateY(-100%);
 		transition:
@@ -36,18 +36,17 @@ import NavLinks from './NavLinks.astro';
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--space-xs) var(--space-md);
-		width: min(100%, var(--content-width));
+		gap: 0.25rem var(--space);
+		width: min(100%, var(--measure));
 		margin-inline: auto;
-		padding: 0.35rem var(--space-md);
+		padding: 0.15rem var(--space);
 	}
 
 	.site-header__title {
 		color: inherit;
-		text-decoration: none;
-		font-size: var(--compact-title-size);
-		font-weight: 700;
-		letter-spacing: -0.02em;
+		font-size: 1rem;
+		font-weight: 400;
+		letter-spacing: 0;
 		min-width: 0;
 		min-height: 44px;
 		display: inline-flex;

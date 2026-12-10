@@ -13,13 +13,7 @@ const embedUrl = youtubeEmbedUrl(featuredVideo.youtubeId);
 >
 	<a class="featured-video__play" href={watchUrl}>
 		<img src={featuredVideo.poster} alt="" width="1280" height="720" />
-		<span class="featured-video__icon" aria-hidden="true">
-			<svg viewBox="0 0 64 64">
-				<circle cx="32" cy="32" r="30" />
-				<path d="M26 20v24l20-12-20-12Z" />
-			</svg>
-		</span>
-		<span class="visually-hidden">Play featured Jack Ward video</span>
+		<span class="featured-video__caption">Play featured Jack Ward video</span>
 	</a>
 </div>
 
@@ -32,54 +26,29 @@ const embedUrl = youtubeEmbedUrl(featuredVideo.youtubeId);
 <style>
 	.featured-video {
 		width: min(100%, 40rem);
-		aspect-ratio: 16 / 9;
-		background: #1c1c1c;
-	}
-
-	@supports (width: 1dvh) {
-		.featured-video {
-			width: min(100%, 40rem, calc(70dvh * 16 / 9));
-		}
-	}
-
-	.featured-video__play,
-	.featured-video :global(iframe) {
-		width: 100%;
-		height: 100%;
-		border: 0;
 	}
 
 	.featured-video__play {
-		position: relative;
-		display: block;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.35rem;
 		min-height: 44px;
-		color: #f4f4f4;
+		color: inherit;
+		text-decoration: none;
 	}
 
-	.featured-video__play img {
+	.featured-video__play img,
+	.featured-video :global(iframe) {
 		width: 100%;
-		height: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
 		object-fit: cover;
+		border: 0;
 	}
 
-	.featured-video__icon {
-		position: absolute;
-		inset: 0;
-		display: grid;
-		place-items: center;
-		pointer-events: none;
-	}
-
-	.featured-video__icon svg {
-		width: 4.5rem;
-		height: 4.5rem;
-	}
-
-	.featured-video__icon circle {
-		fill: rgb(255 255 255 / 0.92);
-	}
-
-	.featured-video__icon path {
-		fill: #161616;
+	.featured-video__caption {
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
 	}
 </style>

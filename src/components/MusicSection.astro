@@ -25,28 +25,10 @@ const headingId = 'music-heading';
 </section>
 
 <style>
-	.section {
-		scroll-margin-top: var(--header-height);
-		padding: var(--space-xl) var(--space-md);
-	}
-
-	.section__inner {
-		width: min(100%, var(--content-width));
-		margin-inline: auto;
-	}
-
-	h2 {
-		margin: 0 0 var(--space-md);
-		font-size: clamp(1.75rem, 4vw, 2.5rem);
-		font-weight: 650;
-		letter-spacing: -0.03em;
-		line-height: 1.15;
-	}
-
 	.release-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-md);
+		gap: var(--space);
 		list-style: none;
 		margin: 0;
 		padding: 0;

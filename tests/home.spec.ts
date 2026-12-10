@@ -50,15 +50,15 @@ test('title returns to the landing area', async ({ page }) => {
 });
 
 test('cold load of a section URL', async ({ page }) => {
-	await page.goto('/#press');
+	await page.goto('/#about');
 
 	await expect(page.locator('.site-header')).toBeVisible();
-	await expect(page.locator('.site-header').getByRole('link', { name: 'Press' })).toHaveAttribute(
+	await expect(page.locator('.site-header').getByRole('link', { name: 'About' })).toHaveAttribute(
 		'aria-current',
 		'true',
 	);
 
-	const heading = await page.getByRole('heading', { level: 2, name: 'Press' }).boundingBox();
+	const heading = await page.getByRole('heading', { level: 2, name: 'About' }).boundingBox();
 	const bar = await page.locator('.site-header').boundingBox();
 	expect(heading).not.toBeNull();
 	expect(bar).not.toBeNull();
@@ -67,15 +67,15 @@ test('cold load of a section URL', async ({ page }) => {
 
 test('direct section URL and browser back', async ({ page }) => {
 	await page.goto('/');
-	await page.goto('/#press');
+	await page.goto('/#about');
 
 	await expect(page.locator('.site-header')).toBeVisible();
-	await expect(page.locator('.site-header').getByRole('link', { name: 'Press' })).toHaveAttribute(
+	await expect(page.locator('.site-header').getByRole('link', { name: 'About' })).toHaveAttribute(
 		'aria-current',
 		'true',
 	);
 
-	const heading = await page.getByRole('heading', { level: 2, name: 'Press' }).boundingBox();
+	const heading = await page.getByRole('heading', { level: 2, name: 'About' }).boundingBox();
 	const bar = await page.locator('.site-header').boundingBox();
 	expect(heading).not.toBeNull();
 	expect(bar).not.toBeNull();
