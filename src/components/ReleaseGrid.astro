@@ -1,0 +1,49 @@
+---
+import type { Release } from '../data/releases';
+import ReleaseCard from './ReleaseCard.astro';
+
+interface Props {
+	releases: Release[];
+}
+
+const { releases } = Astro.props;
+---
+
+<ul class="release-grid">
+	{
+		releases.map((release) => (
+			<li>
+				<ReleaseCard release={release} />
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.release-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	@media (max-width: 17.5rem) {
+		.release-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (min-width: 48rem) {
+		.release-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.release-grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+</style>

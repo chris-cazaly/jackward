@@ -110,16 +110,40 @@ test('core links work without javascript', async ({ browser }) => {
 	await page.locator('.site-header').getByRole('link', { name: 'About' }).click();
 	await expect(page).toHaveURL(/#about$/);
 	await expect(page.getByRole('heading', { level: 2, name: 'About' })).toBeVisible();
-	await expect(page.getByRole('link', { name: 'Jack Ward on Bandcamp' })).toHaveAttribute(
-		'href',
-		'https://jackward.bandcamp.com',
-	);
+	await expect(page.getByRole('link', { name: 'Jack Ward on Bandcamp' })).toHaveCount(0);
 	await expect(page.getByRole('link', { name: 'First Light' })).toHaveAttribute(
 		'href',
 		/album\/first-light/,
 	);
 
 	await context.close();
+});
+
+test('music tabs swap the visible collection', async ({ page }) => {
+	await page.goto('/');
+
+	const originals = page.getByRole('tab', { name: 'Originals' });
+	const collabs = page.getByRole('tab', { name: 'Collabs' });
+	await expect(originals).toHaveAttribute('aria-selected', 'true');
+	await expect(page.getByRole('link', { name: 'First Light' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Low Tide' })).toBeHidden();
+	await expect(page.getByRole('link', { name: /SoundCloud/i })).toHaveCount(0);
+
+	await collabs.click();
+	await expect(page).toHaveURL(/\/$/);
+	await expect(collabs).toHaveAttribute('aria-selected', 'true');
+	await expect(page.getByRole('link', { name: 'Low Tide' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'First Light' })).toBeHidden();
+	await expect(page.getByRole('link', { name: 'Low Tide' })).toHaveAttribute(
+		'href',
+		'https://jackward.bandcamp.com/album/low-tide',
+	);
+
+	await page.keyboard.press('ArrowLeft');
+	await expect(originals).toBeFocused();
+	await expect(originals).toHaveAttribute('aria-selected', 'true');
+	await expect(page.getByRole('link', { name: 'First Light' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Low Tide' })).toBeHidden();
 });
 
 test('release card is one named link', async ({ page }) => {

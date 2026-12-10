@@ -2,6 +2,14 @@
 
 Portfolio website for musician Jack Ward.
 
+## Links held back
+
+The Bandcamp profile link is not shown on the site for now. Restore it under the Music heading when it is needed again.
+
+- Label: Bandcamp
+- Accessible name: Jack Ward on Bandcamp
+- URL: https://jackward.bandcamp.com
+
 # Astro Starter Kit: Minimal
 
 ```sh
