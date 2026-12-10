@@ -1,5 +1,8 @@
 ---
+import { publicUrl } from '../lib/public-url';
+
 const headingId = 'about-heading';
+const portrait = publicUrl('/about/jackward.jpg');
 ---
 
 <section class="section" id="about" aria-labelledby={headingId}>
@@ -14,7 +17,7 @@ const headingId = 'about-heading';
 				<figure class="about__window">
 					<figcaption>jackward.jpg</figcaption>
 					<img
-						src="/about/jackward.jpg"
+						src={portrait}
 						alt="Portrait of Jack Ward"
 						width="768"
 						height="1024"

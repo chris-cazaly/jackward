@@ -4,6 +4,7 @@ import ContactSection from '../components/ContactSection.astro';
 import Hero from '../components/Hero.astro';
 import MusicSection from '../components/MusicSection.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { publicUrl } from '../lib/public-url';
 import '../styles/global.css';
 ---
 
@@ -11,8 +12,8 @@ import '../styles/global.css';
 <html lang="en" data-design-version="v1">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/svg+xml" href={publicUrl('/favicon.svg')} />
+		<link rel="icon" href={publicUrl('/favicon.ico')} />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Jack Ward</title>
