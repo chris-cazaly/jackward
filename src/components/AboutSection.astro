@@ -1,29 +1,13 @@
 ---
-import { publicUrl } from '../lib/public-url';
-
 const headingId = 'about-heading';
-const portrait = publicUrl('/about/jackward.jpg');
 ---
 
 <section class="section" id="about" aria-labelledby={headingId}>
 	<div class="section__inner">
 		<h2 id={headingId}>About</h2>
 		<div class="about__copy">
-			<p>
-				I make dance pop with a <span class="about__heart">queer heart</span> and a hook in every
-				corner.
-			</p>
+			<p>I make dance pop with a queer heart and a hook in every corner.</p>
 			<div class="about__body">
-				<figure class="about__window">
-					<figcaption>jackward.jpg</figcaption>
-					<img
-						src={portrait}
-						alt="Portrait of Jack Ward"
-						width="768"
-						height="1024"
-						draggable="false"
-					/>
-				</figure>
 				<p>
 					I started out on drums in Limerick, obsessed with Top 40 melodies. My first track, 'Yoghurt',
 					landed on DIRTYBIRD's 10th anniversary compilation. I followed it with 'Witches Next Door', a
@@ -52,100 +36,7 @@ const portrait = publicUrl('/about/jackward.jpg');
 		gap: var(--space);
 	}
 
-	.about__body {
-		display: flow-root;
-		overflow-anchor: none;
-	}
-
 	.about__body p + p {
 		margin-top: var(--space);
-	}
-
-	.about__window {
-		display: none;
-		margin: 0;
-		border: 1px solid var(--color-text);
-		border-radius: 0;
-		background: var(--color-bg);
-		box-shadow: none;
-	}
-
-	.about__window figcaption {
-		margin: 0;
-		padding: 0.2rem 0.4rem;
-		background: var(--color-text);
-		color: var(--color-bg);
-		font-family: inherit;
-		font-size: 0.75rem;
-		font-style: normal;
-		font-weight: 400;
-		line-height: 1.2;
-		text-align: left;
-	}
-
-	.about__window img {
-		display: block;
-		width: calc(100% - 0.5rem);
-		height: auto;
-		margin: 0.25rem;
-		border-radius: 0;
-	}
-
-	:global(html[data-design-version='v2']) .about__window {
-		display: block;
-		width: min(18rem, 100%);
-		margin: 0 auto var(--space);
-	}
-
-	@media (min-width: 40rem) {
-		:global(html[data-design-version='v2']) .about__window {
-			float: right;
-			width: 30%;
-			margin: 0 0 var(--space) var(--space);
-		}
-	}
-
-	/*
-		Two identical rainbows in one image. Sliding by half the image
-		lands on the same colours, so the five-second loop has no seam.
-	*/
-	:global(html[data-design-version='v2']) .about__heart {
-		font-weight: 700;
-		background-image: linear-gradient(
-			90deg,
-			#ff7eb3 0%,
-			#ffb347 8.333%,
-			#fff275 16.667%,
-			#b6ff6a 25%,
-			#6ef6ff 33.333%,
-			#d9a6ff 41.667%,
-			#ff7eb3 50%,
-			#ffb347 58.333%,
-			#fff275 66.667%,
-			#b6ff6a 75%,
-			#6ef6ff 83.333%,
-			#d9a6ff 91.667%,
-			#ff7eb3 100%
-		);
-		background-size: 200% 100%;
-		background-position: 0% center;
-		background-repeat: repeat-x;
-		-webkit-background-clip: text;
-		background-clip: text;
-		-webkit-text-fill-color: transparent;
-		color: transparent;
-		animation: about-heart-rainbow 5s linear infinite;
-	}
-
-	@keyframes about-heart-rainbow {
-		to {
-			background-position: 100% center;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		:global(html[data-design-version='v2']) .about__heart {
-			animation: none;
-		}
 	}
 </style>
