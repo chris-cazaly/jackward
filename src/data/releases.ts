@@ -4,36 +4,36 @@ export interface Release {
 	image: string;
 }
 
-/** Display order is the array order. Titles, artwork, and URLs are placeholders. */
+/** Display order matches the Bandcamp artist page. */
 export const releases: Release[] = [
 	{
-		title: 'First Light',
-		href: 'https://jackward.bandcamp.com/album/first-light',
-		image: '/artwork/first-light.svg',
+		title: 'Smooth Cream Pop',
+		href: 'https://jack-ward.bandcamp.com/album/smooth-cream-pop',
+		image: '/artwork/smooth-cream-pop.jpg',
 	},
 	{
-		title: 'North Road',
-		href: 'https://jackward.bandcamp.com/album/north-road',
-		image: '/artwork/north-road.svg',
+		title: "I'm from the country",
+		href: 'https://jack-ward.bandcamp.com/track/im-from-the-country',
+		image: '/artwork/im-from-the-country.jpg',
 	},
 	{
-		title: 'East Lane',
-		href: 'https://jackward.bandcamp.com/album/east-lane',
-		image: '/artwork/east-lane.svg',
+		title: 'A Gift from Me to You',
+		href: 'https://jack-ward.bandcamp.com/album/a-gift-from-me-to-you',
+		image: '/artwork/a-gift-from-me-to-you.jpg',
 	},
 	{
-		title: 'Soft Alarm',
-		href: 'https://jackward.bandcamp.com/album/soft-alarm',
-		image: '/artwork/soft-alarm.svg',
+		title: 'My Angel Rocks 4th & Back',
+		href: 'https://jack-ward.bandcamp.com/track/my-angel-rocks-4th-back',
+		image: '/artwork/my-angel-rocks-4th-back.jpg',
 	},
 	{
-		title: 'Open Window',
-		href: 'https://jackward.bandcamp.com/album/open-window',
-		image: '/artwork/open-window.svg',
+		title: 'Palmall',
+		href: 'https://jack-ward.bandcamp.com/album/palmall',
+		image: '/artwork/palmall.jpg',
 	},
 	{
-		title: 'Half Past',
-		href: 'https://jackward.bandcamp.com/album/half-past',
-		image: '/artwork/half-past.svg',
+		title: 'Witches Next Door',
+		href: 'https://jack-ward.bandcamp.com/album/witches-next-door',
+		image: '/artwork/witches-next-door.jpg',
 	},
 ];
